@@ -1,0 +1,12 @@
+# Data: not redistributed, rebuilt by scripts/create_db.py
+*.db
+*.sqlite
+
+# Python / Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Environment / editor
+.venv/
+.vscode/
