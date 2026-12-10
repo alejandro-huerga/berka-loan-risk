@@ -44,3 +44,20 @@ Analizandolas vemos que las que tienen más que 10 les coresponden una tasa de 9
 Within-day transaction order cannot be recovered from trans_id: interest postings (UROK, SANKC. UROK) have IDs above all other transactions but are applied first in the balance chain (verified on account 31, 1998-02-28). Ordering interest first raises balance-chain consistency from 41-73% to 82-91%, but not to 100%. Order-dependent features therefore use the end-of-day balance (cumulative signed amounts), which is order-independent. Signs verified from the balance chain: PRIJEM credit; VYDAJ and VYBER debits.
 
 Balance-chain checks: signs are PRIJEM credit, VYDAJ/VYBER debit. Within-day order cannot be recovered from trans_id (interest postings have IDs above all other transactions but apply first). Interest-first ordering raises chain consistency to 82-91%, not 100%, and a cumulative-sum reconstruction fails (11.8% of days match), so recorded balances are used as given. Order-independent features (counts, sums, mean/min/max balance) are exact; last_balance uses interest-first ordering and its uncertainty is bounded by the same-day balance range.
+
+
+Dado que el orden influia en los ultimos movimientos, he elegido trabajar con avg_balance, min_balance y max_balance.
+
+51 of 682 loans (7.5%) have a last-day balance range above 10% of their average balance, so last_balance is unreliable for them. Primary balance features are order-independent (avg/min/max); last_balance is kept as a flagged optional feature and tested in a sensitivity analysis.
+
+Al analizar la edad se ha notado un minimo de 13.6 con lo que hay menores y se ha estudido con el objetivo de identificar si son un grupo aislado o relevante
+
+30 of 682 loans (4.4%) have an owner under 18 at loan date (min 13.6 years). They are kept and flagged (is_minor); it is unclear whether this reflects real minors or dataset anonymisation.
+
+30 loans (4.4%) have an owner under 18 at loan date. Default rate 6.7% (2/30) vs 11.3% for the rest, consistent with chance. Kept and flagged; no evidence they behave differently.
+
+District columns A12 and A15 (1995 unemployment and crimes) have one missing value each. Only the 1996 columns (A13, A16), which are complete, are used
+
+18 loans (2.6%) have penalty-interest postings in the 90-day window; 16 defaulted (88.9%) vs 9.0% for the rest (Fisher exact, OR = 80.5). n_negative_balance is nested in this group, so it is redundant
+
+payment_to_income has extreme values caused by near-zero credits in the window (max 450); total_credits includes all inflows, not only salary
