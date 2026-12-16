@@ -96,3 +96,21 @@ A threshold of 0.3 was therefore retained as a provisional reference for classif
 - Model configurations and classification thresholds were compared using the same repeated cross-validation procedure. Their reported performance should therefore be interpreted as exploratory rather than as an independent estimate of generalization performance.
 - The model is intended for analytical exploration and not for real-world credit decisions.
 
+### Temporal Window Sensitivity Analysis
+
+The reference model was evaluated using both 90-day and 180-day transaction windows. To ensure a fair comparison, both models were trained and evaluated on the same subset of 600 loans with at least 180 days of account history.
+
+| Metric | 90-day window | 180-day window |
+|---|---:|---:|
+| AUC | 0.830 ± 0.056 | 0.853 ± 0.047 |
+| KS | 0.618 ± 0.094 | 0.634 ± 0.095 |
+
+Classification metrics showed mixed results across thresholds:
+
+- At 0.2, the 90-day window achieved slightly higher precision, recall and F1.
+- At 0.3, both windows achieved nearly identical F1 scores.
+- At 0.5, the 180-day window achieved higher recall and F1, but lower precision.
+
+**Decision:** Retain the 90-day window as the reference specification. The 180-day window provides a modest improvement in ranking performance, but the differences are small and classification results are mixed. Therefore, the evidence does not establish a clear overall advantage for either window.
+
+The comparison is exploratory and uses repeated cross-validation on the same dataset; it should not be interpreted as independent validation of the performance difference.
