@@ -61,3 +61,7 @@ District columns A12 and A15 (1995 unemployment and crimes) have one missing val
 18 loans (2.6%) have penalty-interest postings in the 90-day window; 16 defaulted (88.9%) vs 9.0% for the rest (Fisher exact, OR = 80.5). n_negative_balance is nested in this group, so it is redundant
 
 payment_to_income has extreme values caused by near-zero credits in the window (max 450); total_credits includes all inflows, not only salary
+
+Penalty interest (18 loans) and low activity (<10 transactions, 38 loans) do not overlap (0 common loans, 1.0 expected under independence). Together they flag 56 loans (8.2%) with a 53.6% default rate and cover 30 of 76 defaults (39.5%); the remaining 46 defaults sit in a group with a 7.3% rate. In-sample rates; the activity threshold was chosen after inspecting the data
+
+payment_to_income is right-skewed (max 450); the log transform is used in the model. Default rate rises monotonically across quartiles (4.7% to 21.6%).
