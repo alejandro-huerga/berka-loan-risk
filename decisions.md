@@ -65,3 +65,34 @@ payment_to_income has extreme values caused by near-zero credits in the window (
 Penalty interest (18 loans) and low activity (<10 transactions, 38 loans) do not overlap (0 common loans, 1.0 expected under independence). Together they flag 56 loans (8.2%) with a 53.6% default rate and cover 30 of 76 defaults (39.5%); the remaining 46 defaults sit in a group with a 7.3% rate. In-sample rates; the activity threshold was chosen after inspecting the data
 
 payment_to_income is right-skewed (max 450); the log transform is used in the model. Default rate rises monotonically across quartiles (4.7% to 21.6%).
+
+
+## Model Evaluation and Selection
+
+### Model comparison
+
+Four feature configurations were evaluated using repeated stratified 5-fold cross-validation (10 repetitions).
+
+The `account_only` model achieved the highest mean ROC-AUC (0.833 ± 0.075) and KS statistic (0.623 ± 0.125), outperforming the other configurations in the current evaluation.
+
+The `account_behavior` model, based exclusively on account activity features, achieved a ROC-AUC of 0.817 ± 0.072 and a KS statistic of 0.577 ± 0.126.
+
+### Classification threshold
+
+The `account_only` model achieved its highest mean F1-score among the tested thresholds at 0.2 (0.532). However, threshold 0.3 provided a similar F1-score (0.526), with higher precision (0.621) and lower recall (0.473).
+
+A threshold of 0.3 was therefore retained as a provisional reference for classification analysis. This threshold has not been independently validated.
+
+### Model selection
+
+`account_only` was selected as the reference model because it achieved the strongest overall discrimination metrics among the evaluated configurations while using only five features.
+
+`account_behavior` was retained as a complementary model to assess the predictive information contained in account activity alone.
+
+### Limitations
+
+- The dataset contains only 682 loans and 76 defaults.
+- Cross-validation results have considerable fold-to-fold variability.
+- Model configurations and classification thresholds were compared using the same repeated cross-validation procedure. Their reported performance should therefore be interpreted as exploratory rather than as an independent estimate of generalization performance.
+- The model is intended for analytical exploration and not for real-world credit decisions.
+
