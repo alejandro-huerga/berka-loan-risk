@@ -8,7 +8,7 @@ This project explores historical banking data from the PKDD'99 Discovery Challen
 
 ## Dataset
 
-The Berka dataset (Berka & Sochorova), from the PKDD'99 Discovery Challenge, was accessed through the [CTU Relational Dataset Repository](https://relational.fit.cvut.cz/dataset/Financial).
+The Berka dataset (Berka & Sochorova), from the PKDD'99 Discovery Challenge, was accessed through the [CTU Relational Dataset Repository](https://relational.fel.cvut.cz/dataset/Financial).
 
 The dataset contains information on clients, accounts, transactions, loans, and districts. The original data is not included in this repository.
 
@@ -108,3 +108,14 @@ The 90-day window was retained for the main analysis, while the 180-day window w
    ```bash
    git clone https://github.com/alejandro-huerga/berka-loan-risk.git
    cd berka-loan-risk
+   ```
+
+2. Generate the SQLite database:
+
+   The database is not included in this repository. Before running the analysis notebook, you **must** execute the following command from the project root:
+
+   ```bash
+   python scripts/create_db.py
+   ```
+
+   This script connects to the public CTU MySQL server, downloads the Financial dataset tables, and creates the local SQLite database at `sql/berka.db`.
